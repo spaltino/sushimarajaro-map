@@ -916,17 +916,15 @@
     .city-tabs{padding:8px 13px;top:51px;}
     .tabs-hint{display:none;}
     .layout{display:flex;flex-direction:column;height:auto;}
-    .map-wrap{order:-2;height:44vh;min-height:300px;flex:none;}
+    .map-wrap{order:-2;height:42vh;min-height:280px;flex:none;}
     .gear-quick{order:-1;flex:none;padding:8px 12px 7px;}
-    .gq-rail{
-      display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;
-      scrollbar-width:none;-webkit-overflow-scrolling:touch;
-      margin:0 -12px;padding:0 12px 2px;
-    }
-    .gq-rail::-webkit-scrollbar{display:none;}
-    .gq-chip{flex:0 0 auto;height:31px;padding:0 10px;}
-    .gq-name{font-size:11px;}
-    .gq-note{font-size:9.5px;}
+    .gq-head{margin-bottom:6px;}
+    .gq-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+    .gq-chip{height:31px;padding:0 8px;gap:4px;}
+    .gq-ico{font-size:13px;}
+    .gq-name{font-size:10.5px;}
+    .gq-tag{display:none;}
+    .gq-note{font-size:9px;margin-top:5px;}
     .map-hint,.map-legend{display:none;}
     .cluster-label{display:none;}
     .cluster-bubble{min-width:32px;height:32px;font-size:13px;}
