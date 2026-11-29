@@ -271,10 +271,12 @@
   /* ---------- layout ---------- */
   .layout{
     display:grid;grid-template-columns:404px minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto;
     height:clamp(520px, calc(100vh - 260px), 760px);
     border-bottom:1px solid var(--line);
   }
   .sidebar{
+    grid-column:1;grid-row:1 / -1;
     min-height:0;overflow-y:auto;
     border-right:1px solid var(--line);
     background:var(--bg);
@@ -420,7 +422,7 @@
   }
 
   /* ---------- map ---------- */
-  .map-wrap{position:relative;min-height:0;background:#e9e7e2;}
+  .map-wrap{grid-column:2;grid-row:1;position:relative;min-height:0;background:#e9e7e2;}
   #map{position:absolute;inset:0;background:#eceae5;}
   .leaflet-container{font-family:inherit;background:#eceae5;}
   .leaflet-tile-pane{filter:grayscale(.34) saturate(.72) brightness(1.05) contrast(.94);}
@@ -455,6 +457,39 @@
     padding:24px;font-size:12.5px;line-height:1.7;color:var(--muted);background:#f1efe9;
   }
   .map-fallback b{color:var(--ink-2);font-size:13.5px;}
+
+  /* ---------- 지도 바로 아래 준비물 퀵 바 (쿠팡 파트너스 6종) ---------- */
+  .gear-quick{
+    grid-column:2;grid-row:2;
+    background:#fffdf8;border-top:1px solid var(--line);
+    padding:9px 12px 8px;
+  }
+  .gear-quick-holder{background:#fffdf8;border-bottom:1px solid var(--line);}
+  .gear-quick-holder:empty{display:none;}
+  .gq-head{display:flex;align-items:center;gap:8px;margin:0 0 7px;}
+  .gq-head h2{font-size:12px;font-weight:900;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;}
+  .gq-head h2 .gq-n{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:3px;}
+  .gq-more{
+    margin-left:auto;display:inline-flex;align-items:center;gap:3px;
+    font-size:10.5px;font-weight:800;color:var(--muted);text-decoration:none;white-space:nowrap;
+  }
+  .gq-more:hover{color:var(--ink);}
+  .gq-more i{font-style:normal;}
+  .gq-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;}
+  .gq-chip{
+    display:flex;align-items:center;gap:5px;height:32px;padding:0 9px;
+    border:1px solid var(--line-strong);border-radius:9px;background:#fff;
+    text-decoration:none;color:var(--ink);min-width:0;
+    transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  }
+  .gq-chip:hover,.gq-chip:focus-visible{border-color:#191b1f;box-shadow:0 6px 16px rgba(25,27,31,.09);transform:translateY(-1px);outline:none;}
+  .gq-ico{font-size:14px;line-height:1;flex:none;}
+  .gq-name{font-size:11px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .gq-tag{
+    margin-left:auto;flex:none;font-size:9px;font-weight:800;letter-spacing:0;
+    color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 4px;
+  }
+  .gq-note{margin:6px 0 0;font-size:10px;line-height:1.45;color:var(--muted);letter-spacing:-.01em;}
 
   /* ---------- pins ---------- */
   .pin-wrap{background:none;border:none;}
@@ -881,7 +916,17 @@
     .city-tabs{padding:8px 13px;top:51px;}
     .tabs-hint{display:none;}
     .layout{display:flex;flex-direction:column;height:auto;}
-    .map-wrap{order:-1;height:44vh;min-height:300px;flex:none;}
+    .map-wrap{order:-2;height:44vh;min-height:300px;flex:none;}
+    .gear-quick{order:-1;flex:none;padding:8px 12px 7px;}
+    .gq-rail{
+      display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;
+      margin:0 -12px;padding:0 12px 2px;
+    }
+    .gq-rail::-webkit-scrollbar{display:none;}
+    .gq-chip{flex:0 0 auto;height:31px;padding:0 10px;}
+    .gq-name{font-size:11px;}
+    .gq-note{font-size:9.5px;}
     .map-hint,.map-legend{display:none;}
     .cluster-label{display:none;}
     .cluster-bubble{min-width:32px;height:32px;font-size:13px;}
@@ -1604,7 +1649,20 @@
     </div>
     <div class="map-hint">카드를 누르면 지도가 이동합니다 · 도시 이름을 누르면 그 도시로 확대 · 보라색 <b style="color:#c4b5fd">약</b> 핀은 약국, <b style="color:#ff8a9c">빨간</b> 핀은 제1의약 인민광장·난징동루 계열</div>
   </section>
+
+  <!-- 지도 바로 아래 준비물 퀵 바 — 스시·마라·전체 어느 화면에서도 지도와 병원 목록 사이 -->
+  <section class="gear-quick" id="gearQuick" aria-labelledby="gearQuickTitle">
+    <div class="gq-head">
+      <h2 id="gearQuickTitle">🎒 원정 필수 준비물<span class="gq-n">6종</span></h2>
+      <a class="gq-more" href="#shop">자세히 보기 <i aria-hidden="true">↗</i></a>
+    </div>
+    <div class="gq-rail" id="gearQuickRail"></div>
+    <p class="gq-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
 </main>
+
+<!-- 한국 탭 등 지도가 숨는 화면에서는 퀵 바를 이 자리로 옮깁니다 -->
+<div class="gear-quick-holder" id="gearQuickHolder"></div>
 
 <!-- ══════════ 펜 구조: 일본 vs 중국 vs 한국 ══════════ -->
 <section class="section" id="pens">
@@ -5026,42 +5084,42 @@
   var SHOP = [
     {
       key: "coolerPouch", ico: "🧊", tag: "1순위",
-      title: "보냉 파우치 + 아이스팩",
+      title: "보냉 파우치 + 아이스팩", short: "보냉 파우치",
       spec: "M·L 2종 + 아이스팩 2p",
       hook: "2~8℃ 유지 · 기내 휴대",
       why: "위탁 화물칸은 영하로 내려가 약이 얼 수 있습니다. 기내 가방에 넣고 숙소 이동까지 온도를 지키세요. 아이스팩은 액체류로 볼 수 있어 보안검색 때 처방전을 함께 보여 주세요."
     },
     {
       key: "smartScale", ico: "⚖️", tag: "기록",
-      title: "인바디 가정용 스마트 체중계",
+      title: "인바디 가정용 스마트 체중계", short: "스마트 체중계",
       spec: "다이얼 H30 · 체성분 앱 연동",
       hook: "감량 추세 체크",
       why: "원정 전후로 체중만이 아니라 골격근량·체지방률 변화를 앱에 쌓아 두면, 다음 처방 용량을 정할 때 근거가 됩니다. 집에서 매일 같은 조건으로 재는 용도입니다."
     },
     {
       key: "chinaSim", ico: "📶", tag: "중국",
-      title: "중국 유심칩 (데이터 무제한)",
+      title: "중국 유심칩 (데이터 무제한)", short: "중국 유심",
       spec: "물리 유심 · 데이터 전용",
       hook: "중국 데이터 무제한",
       why: "알리페이·위챗페이 결제, 高德 지도, 번역 앱이 모두 데이터를 씁니다. 중국에서는 구글·카카오가 막혀 있어 현지 데이터가 사실상 필수입니다. 물리 유심이라 출국 전에 유심 핀과 함께 챙기세요."
     },
     {
       key: "japanEsim", ico: "🗾", tag: "일본",
-      title: "일본 eSIM (5G 종량제)",
+      title: "일본 eSIM (5G 종량제)", short: "일본 eSIM",
       spec: "설치형 · 5GB 종량제",
       hook: "도착 즉시 데이터",
       why: "일본은 구글·카카오가 그대로 열려 VPN이 필요 없습니다. 대신 클리닉 예약 LINE, 번역 앱, 乗換案内가 모두 데이터를 씁니다. 유심 교체 없이 출국 전에 설치해 두면 도착하자마자 씁니다."
     },
     {
       key: "powerBank", ico: "🔋", tag: "기내",
-      title: "3C(CCC) 인증 보조배터리 10,000mAh",
+      title: "3C(CCC) 인증 보조배터리 10,000mAh", short: "보조배터리",
       spec: "35W · 케이블 일체형 · Wh 표기",
       hook: "기내 압수 방지 3C 인증",
       why: "중국 국내선은 3C(CCC) 마크와 Wh 표기가 없는 보조배터리를 기내에서 회수하는 경우가 있습니다. 지도·번역·결제를 하루 종일 쓰면 배터리가 먼저 떨어지니 10,000mAh 한 개는 필수입니다."
     },
     {
       key: "adapter", ico: "🔌", tag: "충전",
-      title: "해외 멀티어댑터 45W 5포트",
+      title: "해외 멀티어댑터 45W 5포트", short: "멀티어댑터",
       spec: "5포트 · 프리볼트 100~240V",
       hook: "충전 한 번에 5포트",
       why: "중국 콘센트는 I형(220V), 일본은 A형(100V)입니다. 두 나라를 같이 다닌다면 겸용 어댑터가 편하고, 폰·보조배터리·워치를 한 번에 꽂을 수 있는 5포트면 숙소에서 줄이 줄어듭니다."
@@ -5509,10 +5567,20 @@
   var countrySwitchEl = document.getElementById("countrySwitch");
   var krPanelEl = document.getElementById("krPanel");
   var layoutEl = document.querySelector(".layout");
+  var gearQuickEl = document.getElementById("gearQuick");
+  var gearQuickHolderEl = document.getElementById("gearQuickHolder");
   function syncCountryChrome() {
     var kr = state.country === "kr";
     if (layoutEl) layoutEl.style.display = kr ? "none" : "";
     if (krPanelEl) krPanelEl.hidden = !kr;
+    /* 한국 탭처럼 지도가 숨는 화면에서도 퀵 바는 보이게 자리를 옮깁니다 */
+    if (gearQuickEl && gearQuickHolderEl && layoutEl) {
+      if (kr) {
+        if (gearQuickEl.parentNode !== gearQuickHolderEl) gearQuickHolderEl.appendChild(gearQuickEl);
+      } else if (gearQuickEl.parentNode !== layoutEl) {
+        layoutEl.appendChild(gearQuickEl);
+      }
+    }
   }
   countrySwitchEl.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest("[data-country]") : null;
@@ -5766,6 +5834,19 @@
         '<span class="gsc-name">' + s.title + "</span>" +
         '<span class="gsc-hook">' + s.hook + "</span>" +
         '<span class="gsc-cta">최저가 보기 <i aria-hidden="true">↗</i></span>' +
+      "</a>";
+    }).join("");
+  }
+
+  /* 지도 바로 아래 준비물 퀵 바 — 대문·중간 섹션과 같은 SHOP 데이터·같은 제휴 링크 */
+  var gearQuickRail = document.getElementById("gearQuickRail");
+  if (gearQuickRail) {
+    gearQuickRail.innerHTML = SHOP.map(function (s) {
+      var href = partnerUrl(s.key);
+      return '<a class="gq-chip" href="' + href + '" target="_blank" rel="noopener sponsored nofollow" title="' + s.title + ' — 최저가 보기">' +
+        '<span class="gq-ico" aria-hidden="true">' + s.ico + "</span>" +
+        '<span class="gq-name">' + (s.short || s.title) + "</span>" +
+        '<span class="gq-tag">' + s.tag + "</span>" +
       "</a>";
     }).join("");
   }
