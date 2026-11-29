@@ -627,6 +627,21 @@
   .sec-head h2{margin-top:6px;font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.24;}
   .sec-head p{margin-top:7px;font-size:13.5px;color:var(--muted);line-height:1.6;letter-spacing:-.015em;}
   .sec-head p b{color:var(--ink-2);font-weight:700;}
+  .sec-link-btn{
+    display:inline-flex;align-items:center;gap:5px;margin-top:11px;
+    height:34px;padding:0 13px;border-radius:9px;background:var(--ink);color:#fff;
+    font-size:12px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  }
+  .sec-link-btn:hover{background:#000;}
+  .shop-jump-wrap{margin:14px 0 0;text-align:center;}
+  .shop-jump{
+    display:inline-flex;align-items:center;gap:5px;
+    height:34px;padding:0 14px;border-radius:9px;
+    background:#f1efeb;border:1px solid var(--line-strong);color:var(--ink);
+    font-size:12px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  }
+  .shop-jump:hover{background:#fdece8;border-color:#f3c9bf;}
+  .shop-jump i{font-style:normal;}
 
   /* compare table */
   .cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);}
@@ -1220,6 +1235,39 @@
   .gate-go{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-weight:900;color:#191b1f;}
   .gate-go i{font-style:normal;transition:transform .18s ease;}
   .gate-card:hover .gate-go i{transform:translateX(3px);}
+  /* 대문 하단 준비물 6종 — 첫 화면에서 바로 보이고 클릭으로 이어지는 영역 */
+  .gate-shop{margin-top:clamp(18px,3vw,26px);padding-top:clamp(16px,2.6vw,22px);border-top:1px dashed var(--line-strong);}
+  .gate-shop-head{text-align:center;max-width:640px;margin:0 auto clamp(12px,2vw,16px);}
+  .gate-shop-kicker{display:block;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .gate-shop-head h3{margin:6px 0 0;font-size:clamp(16px,2.4vw,20px);font-weight:900;letter-spacing:-.03em;color:var(--ink);}
+  .gate-shop-head p{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;}
+  .gate-shop-head p b{color:var(--ink-2);}
+  .gate-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .gsc{
+    position:relative;display:flex;flex-direction:column;gap:4px;
+    padding:13px 13px 12px;border:1px solid var(--line-strong);border-radius:14px;
+    background:#fff;text-decoration:none;color:inherit;
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .gsc:hover,.gsc:focus-visible{transform:translateY(-2px);border-color:#191b1f;box-shadow:0 12px 28px rgba(25,27,31,.10);outline:none;}
+  .gsc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .gsc-ico{font-size:19px;line-height:1;}
+  .gsc-tag{font-size:9px;font-weight:800;letter-spacing:.03em;background:#f1efeb;color:var(--muted);border-radius:5px;padding:2px 6px;}
+  .gsc-name{margin-top:4px;font-size:12.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;}
+  .gsc-hook{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:-.01em;line-height:1.4;}
+  .gsc-cta{margin-top:6px;display:inline-flex;align-items:center;gap:4px;align-self:flex-start;height:28px;padding:0 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;}
+  .gsc-cta i{font-style:normal;}
+  .gsc:hover .gsc-cta{background:#000;}
+  .gate-shop-note{margin:12px auto 0;max-width:720px;text-align:center;font-size:10.5px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;}
+  @media (max-width:860px){ .gate-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:430px){
+    .gate-shop-grid{gap:8px;}
+    .gsc{padding:11px 11px 10px;border-radius:12px;}
+    .gsc-name{font-size:11.5px;}
+    .gsc-hook{font-size:10.5px;}
+    .gsc-cta{height:26px;padding:0 8px;font-size:10.5px;}
+    .gate-shop-note{font-size:10px;}
+  }
   @media (min-width:701px){
     .gate-brand{margin-top:16px;font-size:clamp(40px,4.2vw,52px);}
     .gate-rule{width:66px;margin-top:16px;}
@@ -1437,6 +1485,16 @@
         <span class="gate-meta">중국 53곳 · 1펜(4주) 324위안부터</span>
         <span class="gate-go">중국으로 보기 <i aria-hidden="true">→</i></span>
       </button>
+    </div>
+
+    <div class="gate-shop" id="gateShop">
+      <div class="gate-shop-head">
+        <span class="gate-shop-kicker">Before You Fly · Gear 6</span>
+        <h3>🎒 원정 필수 준비물 6종</h3>
+        <p>중국은 <b>바늘·보냉</b>, 일본은 <b>보냉백</b>. 출국 전에 이 6가지만 챙기면 현지에서 헤매지 않습니다.</p>
+      </div>
+      <div class="gate-shop-grid" id="gateShopGrid"></div>
+      <p class="gate-shop-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
   </div>
 </section>
@@ -2634,6 +2692,7 @@
     <span class="sec-kicker">Before You Fly</span>
     <h2>출국 전 5분 체크리스트</h2>
     <p>일본·중국 공통 항목과 나라별 항목을 함께 담았습니다. 체크한 상태는 이 브라우저에 저장됩니다.</p>
+    <a class="sec-link-btn" href="#shop">🎒 준비물 6종 (실제 상품 링크) ↗</a>
   </div>
   <div class="check-wrap">
     <div class="check-top">
@@ -2642,6 +2701,23 @@
     </div>
     <div class="bar"><i id="checkBar"></i></div>
     <div class="check-grid" id="checkGrid"></div>
+  </div>
+  <p class="shop-jump-wrap"><a class="shop-jump" href="#shop">🎒 준비물 6종 바로 보기 <i aria-hidden="true">↗</i></a></p>
+</section>
+
+<!-- ══════════ 준비물 (쿠팡 파트너스) ══════════ -->
+<section class="section" id="shop">
+  <div class="sec-head">
+    <span class="sec-kicker">Before Departure · Gear 6</span>
+    <h2>출국 전 필수 준비물 6종</h2>
+    <p>중국 병원·약국은 <b>주사침과 보냉 용기를 주지 않는 경우</b>가 많고, 일본은 바늘이 필요 없는 대신 <b>보냉백</b>이 관건입니다. 아래 6종은 각 상품의 <b>실제 쿠팡 링크</b>로 바로 연결됩니다.</p>
+  </div>
+  <div class="shop-grid" id="shopGrid"></div>
+  <p class="customs-extra" style="margin-top:16px">
+    <b>💳 준비물 7번째는 결제 세팅입니다</b> — 중국 병원·약국은 알리페이·위챗페이 <b>QR 결제</b>가 기본입니다. 알리페이에 <b>비자·마스터 카드</b>를 달면 <b>건당 200위안 초과분에 3%</b>가 붙고(3펜이면 110위안 넘게), <b>유니온페이 브랜드 카드</b>는 이 3%가 면제됩니다(2026-12-31까지). 출국 전 ① 알리페이 <b>여권 실명인증</b> ② <b>위안화 미리 충전</b> ③ <b>예비 카드 1장 이상</b> 등록을 끝내 두세요. 자세한 내용은 상단 <b>세관·준비물 가이드 13번</b>에 있습니다.
+  </p>
+  <div class="disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 기준이며, 구매 결정과 비용은 전적으로 사용자에게 있습니다.
   </div>
 </section>
 
@@ -2689,22 +2765,6 @@
     <p class="customs-extra">
       <b>🙋 같이 가도 "내 몫은 내가"가 원칙입니다</b> — 허용되는 건 <b>본인 치료용 의약품의 직접 휴대 반입</b>입니다. 부부·가족이 함께 가서 각자 진찰받고 각자 처방받는 건 괜찮지만, <b>한 사람이 둘 몫을 합쳐 들고 오거나 남의 약을 대신 받아 오는 건 자가치료용이 아니에요.</b> 검사대에서 "이 약 누구 겁니까"라는 말이 나오면 <b>처방전 이름과 여권 이름이 같아야</b> 하고, 남편 약을 아내 가방에 넣어 두는 식의 "나눠 들기"도 설명하기 어려워집니다. 각자 <b>자기 가방에, 자기 처방전·영수증과 함께</b> 넣으세요. 한 사람이 12본을 넘겨 받는 순간 그 초과분은 한도 위반이 됩니다.
     </p>
-  </div>
-</section>
-
-<!-- ══════════ 준비물 (쿠팡 파트너스) ══════════ -->
-<section class="section" id="shop">
-  <div class="sec-head">
-    <span class="sec-kicker">Before Departure · Gear</span>
-    <h2>출국 전 필수 준비물 6가지</h2>
-    <p>중국 병원·약국은 <b>주사침과 보냉 용기를 주지 않는 경우</b>가 많고, 일본은 바늘이 필요 없는 대신 <b>보냉백</b>이 관건입니다. 한국에서 미리 챙기면 현지에서 헤매지 않습니다.</p>
-  </div>
-  <div class="shop-grid" id="shopGrid"></div>
-  <p class="customs-extra" style="margin-top:16px">
-    <b>💳 준비물 7번째는 결제 세팅입니다</b> — 중국 병원·약국은 알리페이·위챗페이 <b>QR 결제</b>가 기본입니다. 알리페이에 <b>비자·마스터 카드</b>를 달면 <b>건당 200위안 초과분에 3%</b>가 붙고(3펜이면 110위안 넘게), <b>유니온페이 브랜드 카드</b>는 이 3%가 면제됩니다(2026-12-31까지). 출국 전 ① 알리페이 <b>여권 실명인증</b> ② <b>위안화 미리 충전</b> ③ <b>예비 카드 1장 이상</b> 등록을 끝내 두세요. 자세한 내용은 상단 <b>세관·준비물 가이드 13번</b>에 있습니다.
-  </p>
-  <div class="disclosure">
-    <b>파트너스 고지</b> — 이 페이지의 준비물 추천 링크는 추후 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. 가격·재고는 쿠팡 검색 결과 기준이며, 구매 결정과 비용은 전적으로 사용자에게 있습니다. 링크는 현재 <b>쿠팡 정식 검색 URL</b>로 연결됩니다.
   </div>
 </section>
 
@@ -3325,12 +3385,13 @@
   ================================================================== */
   var COUPANG_PARTNERS_LINKS = {
     searchBase: "https://www.coupang.com/np/search?q=",
-    coolerPouch: { q: "인슐린 보냉 파우치 아이스팩", url: "" },
-    needles32g: { q: "인슐린 펜니들 32G 4mm", url: "" },
-    swabBin:    { q: "알코올 스왑 휴대용 주사침 폐기통", url: "" },
-    chinaEsim:  { q: "중국 eSIM 데이터 무제한 VPN", url: "" },
-    japanEsim:  { q: "일본 eSIM 데이터 무제한", url: "" },
-    adapterPower: { q: "해외 멀티어댑터 중국 고속 보조배터리", url: "" }
+    /* 쿠팡 파트너스 AF2297023 단축 링크 (2026-11-29 확인) */
+    coolerPouch: { q: "인슐린 보냉 파우치 아이스팩", url: "https://link.coupang.com/a/i4wu8pHRuu" },
+    smartScale:  { q: "인바디 스마트 체중계", url: "https://link.coupang.com/a/i4wKrz1Xga" },
+    chinaSim:    { q: "중국 유심 데이터 무제한", url: "https://link.coupang.com/a/i4wQA45kdN" },
+    japanEsim:   { q: "일본 eSIM 데이터 무제한", url: "https://link.coupang.com/a/i4wTYkGO4W" },
+    powerBank:   { q: "3C 인증 보조배터리 10000mAh", url: "https://link.coupang.com/a/i4wW9sGDDg" },
+    adapter:     { q: "해외 멀티어댑터 45W", url: "https://link.coupang.com/a/i4w2a5Z2FU" }
   };
   function partnerUrl(key) {
     var item = COUPANG_PARTNERS_LINKS[key];
@@ -4966,38 +5027,44 @@
     {
       key: "coolerPouch", ico: "🧊", tag: "1순위",
       title: "보냉 파우치 + 아이스팩",
-      spec: "2~8℃ · 12~24시간 유지",
-      why: "위탁 화물칸은 영하로 내려가 약이 얼 수 있습니다. 기내 휴대 가방에 넣고 숙소 이동까지 온도를 지키세요. 아이스팩은 액체류로 볼 수 있어 보안검색 때 처방전을 함께 보여 주세요."
+      spec: "M·L 2종 + 아이스팩 2p",
+      hook: "2~8℃ 유지 · 기내 휴대",
+      why: "위탁 화물칸은 영하로 내려가 약이 얼 수 있습니다. 기내 가방에 넣고 숙소 이동까지 온도를 지키세요. 아이스팩은 액체류로 볼 수 있어 보안검색 때 처방전을 함께 보여 주세요."
     },
     {
-      key: "needles32g", ico: "💉", tag: "필수",
-      title: "펜형 주사기용 32G 4mm 주사침",
-      spec: "32G · 4mm · 100개입",
-      why: "중국 병원·약국에서 주사침을 따로 주지 않는 경우가 많습니다. 마운자로 퀵펜에 호환되는 규격이고, 한국에서는 처방전 없이 구매할 수 있습니다."
+      key: "smartScale", ico: "⚖️", tag: "기록",
+      title: "인바디 가정용 스마트 체중계",
+      spec: "다이얼 H30 · 체성분 앱 연동",
+      hook: "감량 추세 체크",
+      why: "원정 전후로 체중만이 아니라 골격근량·체지방률 변화를 앱에 쌓아 두면, 다음 처방 용량을 정할 때 근거가 됩니다. 집에서 매일 같은 조건으로 재는 용도입니다."
     },
     {
-      key: "swabBin", ico: "🧴", tag: "위생",
-      title: "알코올 스왑 + 휴대용 바늘 폐기통",
-      spec: "스왑 100매 · 미니 폐기통",
-      why: "주사 전 소독과 사용한 바늘 처리에 필요합니다. 호텔·기내 쓰레기통에 바늘을 그대로 버리는 건 위험합니다."
-    },
-    {
-      key: "chinaEsim", ico: "📶", tag: "결제·지도",
-      title: "중국 eSIM (데이터 무제한 · VPN)",
-      spec: "데이터 전용 · 설치형",
-      why: "알리페이·위챗페이 결제, 高德 지도, 번역 앱이 모두 데이터를 씁니다. 중국에서는 구글·카카오가 막혀 VPN 포함 상품이 편합니다."
+      key: "chinaSim", ico: "📶", tag: "중국",
+      title: "중국 유심칩 (데이터 무제한)",
+      spec: "물리 유심 · 데이터 전용",
+      hook: "중국 데이터 무제한",
+      why: "알리페이·위챗페이 결제, 高德 지도, 번역 앱이 모두 데이터를 씁니다. 중국에서는 구글·카카오가 막혀 있어 현지 데이터가 사실상 필수입니다. 물리 유심이라 출국 전에 유심 핀과 함께 챙기세요."
     },
     {
       key: "japanEsim", ico: "🗾", tag: "일본",
-      title: "일본 eSIM (데이터 전용)",
-      spec: "설치형 · 5~10GB",
-      why: "일본은 구글·카카오가 그대로 열려 VPN이 필요 없습니다. 대신 클리닉 예약 LINE, 번역 앱, 乗換案内가 모두 데이터를 씁니다. 한국에서 미리 설치하고 출국 직전에 켜 두면 공항에서 바로 씁니다."
+      title: "일본 eSIM (5G 종량제)",
+      spec: "설치형 · 5GB 종량제",
+      hook: "도착 즉시 데이터",
+      why: "일본은 구글·카카오가 그대로 열려 VPN이 필요 없습니다. 대신 클리닉 예약 LINE, 번역 앱, 乗換案内가 모두 데이터를 씁니다. 유심 교체 없이 출국 전에 설치해 두면 도착하자마자 씁니다."
     },
     {
-      key: "adapterPower", ico: "🔌", tag: "충전",
-      title: "해외 멀티어댑터 + 고속 보조배터리",
-      spec: "중국형 I형 · 20,000mAh",
-      why: "중국 콘센트는 I형(220V), 일본은 A형(100V)입니다. 두 나라를 같이 다닌다면 A·I 겸용 어댑터가 편합니다. 보조배터리는 기내 반입만 되고 위탁 수하물은 금지입니다."
+      key: "powerBank", ico: "🔋", tag: "기내",
+      title: "3C(CCC) 인증 보조배터리 10,000mAh",
+      spec: "35W · 케이블 일체형 · Wh 표기",
+      hook: "기내 압수 방지 3C 인증",
+      why: "중국 국내선은 3C(CCC) 마크와 Wh 표기가 없는 보조배터리를 기내에서 회수하는 경우가 있습니다. 지도·번역·결제를 하루 종일 쓰면 배터리가 먼저 떨어지니 10,000mAh 한 개는 필수입니다."
+    },
+    {
+      key: "adapter", ico: "🔌", tag: "충전",
+      title: "해외 멀티어댑터 45W 5포트",
+      spec: "5포트 · 프리볼트 100~240V",
+      hook: "충전 한 번에 5포트",
+      why: "중국 콘센트는 I형(220V), 일본은 A형(100V)입니다. 두 나라를 같이 다닌다면 겸용 어댑터가 편하고, 폰·보조배터리·워치를 한 번에 꽂을 수 있는 5포트면 숙소에서 줄이 줄어듭니다."
     }
   ];
 
@@ -5682,9 +5749,26 @@
       "<h3>" + s.title + "</h3>" +
       '<div class="shop-spec">' + s.spec + "</div>" +
       '<p class="shop-why">' + s.why + "</p>" +
-      '<a class="shop-cta" href="' + href + '" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 찾기 ↗</a>' +
+      '<a class="shop-cta" href="' + href + '" target="_blank" rel="noopener sponsored nofollow">최저가 보기 ↗</a>' +
       "</article>";
   }).join("");
+
+  /* 대문(첫 화면) 준비물 6종 — 같은 데이터로 더 짧게 */
+  var gateShopGrid = document.getElementById("gateShopGrid");
+  if (gateShopGrid) {
+    gateShopGrid.innerHTML = SHOP.map(function (s) {
+      var href = partnerUrl(s.key);
+      return '<a class="gsc" href="' + href + '" target="_blank" rel="noopener sponsored nofollow">' +
+        '<span class="gsc-top">' +
+          '<span class="gsc-ico" aria-hidden="true">' + s.ico + "</span>" +
+          '<span class="gsc-tag">' + s.tag + "</span>" +
+        "</span>" +
+        '<span class="gsc-name">' + s.title + "</span>" +
+        '<span class="gsc-hook">' + s.hook + "</span>" +
+        '<span class="gsc-cta">최저가 보기 <i aria-hidden="true">↗</i></span>' +
+      "</a>";
+    }).join("");
+  }
 
   /* ------------------------------------------------------------------ 체크리스트 */
   var CHECK_KEY = "sushimarajaro.check.v1";
