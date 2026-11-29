@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>1000px 검수</title>
+<style>
+  html,body{margin:0;padding:0;background:#8a8a8a;}
+  iframe{display:block;width:1000px;height:980px;border:0;background:#fff;}
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html?v=w1000" title="1000px 검수"></iframe>
+<script>
+  var f = document.getElementById("f");
+  f.addEventListener("load", function () {
+    setTimeout(function () {
+      try { var b = f.contentDocument.querySelector('button[data-gate="jp"]'); if (b) b.click(); } catch (e) {}
+    }, 500);
+  });
+</script>
+</body>
+</html>
