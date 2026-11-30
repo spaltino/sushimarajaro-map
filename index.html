@@ -3172,7 +3172,7 @@
         <div class="opt-wrap" style="margin-top:12px">
           <table class="opt-table" id="cTable"></table>
         </div>
-        <p class="calc-caveat"><b>참고</b> 항공권은 2026-11-16 조회(나고야·삿포로는 11-17 12월 구간 재조회) 왕복 직항 최저가대, 일본 약가는 클리닉 공식 가격표(4본 환산), 중국 약가는 국가의보 협상가(4주분 펜 1개), 한국 기준가는 비급여 판매가 중간값입니다. 중국 진찰료는 칭다오 100위안·상하이 508위안·항저우 800위안(확인), 그 외 도시는 일반외래 25위안 수준으로 가정했습니다. 카드 수수료·해외결제 수수료·검사비는 포함하지 않았습니다. 다만 중국에서 <b>비자·마스터 카드</b>를 알리페이에 달면 <b>200위안 초과 결제에 3%</b>가 붙는다는 점은 따로 계산해 두세요(유니온페이는 면제).</p>
+        <p class="calc-caveat"><b>참고</b> <b>11/30~12/1 신규 접수·취급을 중단한 클리닉(라이트 클리닉 전 지점 등)은 최저가 계산에서 제외</b>했습니다. 실제 예약 가능 여부는 클리닉 공지로 다시 확인하세요. 항공권은 2026-11-16 조회(나고야·삿포로는 11-17 12월 구간 재조회) 왕복 직항 최저가대, 일본 약가는 클리닉 공식 가격표(4본 환산), 중국 약가는 국가의보 협상가(4주분 펜 1개), 한국 기준가는 비급여 판매가 중간값입니다. 중국 진찰료는 칭다오 100위안·상하이 508위안·항저우 800위안(확인), 그 외 도시는 일반외래 25위안 수준으로 가정했습니다. 카드 수수료·해외결제 수수료·검사비는 포함하지 않았습니다. 다만 중국에서 <b>비자·마스터 카드</b>를 알리페이에 달면 <b>200위안 초과 결제에 3%</b>가 붙는다는 점은 따로 계산해 두세요(유니온페이는 면제).</p>
       </div>
     </div>
   </div>
@@ -3624,6 +3624,7 @@
       name: "라이트 클리닉 오모테산도", cn: "LIGHT CLINIC 表参道院",
       status: "confirmed", statusLabel: "공식 가격표 확인",
       chips: ["진찰료 0엔", "연중무휴", "11/30 취급 중단"],
+      suspended: true,
       tags: ["lowprice"],
       prices: { "2.5": 3500 }, exam: 0,
       facts: [
@@ -3645,6 +3646,7 @@
       name: "라이트 클리닉 오사카", cn: "LIGHT CLINIC 大阪院",
       status: "confirmed", statusLabel: "공식 가격표 확인",
       chips: ["진찰료 0엔", "우메다역 6분", "11/30 취급 중단"],
+      suspended: true,
       tags: ["lowprice", "daytrip"],
       prices: { "2.5": 3500, "5": 5250 }, exam: 0,
       facts: [
@@ -3780,6 +3782,7 @@
       name: "라이트클리닉 나고야", cn: "LIGHT CLINIC 名古屋院",
       status: "confirmed", statusLabel: "공식 가격표 확인",
       chips: ["사카에역 도보 2분", "진찰료 0엔", "11/30 취급 중단"],
+      suspended: true,
       tags: ["daytrip", "lowprice"],
       prices: { "2.5": 3500, "5": 5250, "7.5": 7250, "10": 9250, "12.5": 11000, "15": 13000 }, exam: 0,
       facts: [
@@ -6123,6 +6126,7 @@
     var best = null;
     HOSPITALS.forEach(function (h) {
       if ((h.country || "cn") !== "jp" || h.city !== code) return;
+      if (h.suspended) return; /* 11/30~12/1 신규 접수 중단 클리닉은 최저가 계산에서 제외 */
       if (h.exam === null || !h.prices || h.prices[dose] === undefined) return;
       var drug = h.prices[dose] * 4 * months;
       var total = drug + h.exam;
