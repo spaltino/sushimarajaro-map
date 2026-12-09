@@ -1058,9 +1058,6 @@
     justify-content:center;box-shadow:none;background:#fff;
   }
 
-  /* 아래쪽 섹션은 화면 밖에서 레이아웃 버지을 미리 치르지 않게 (성능) */
-  .section{content-visibility:auto;contain-intrinsic-size:auto 1200px;}
-
   @media (max-width:1120px){
     .upd-list{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
@@ -1089,7 +1086,6 @@
     .sort-wrap select{max-width:118px;}
     .halt-toggle{padding:0 9px;}
     .map-toggle{display:inline-flex;}
-    .section{content-visibility:visible;contain-intrinsic-size:auto;}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
@@ -1873,6 +1869,9 @@
     <b>왜 이게 중요할까</b> — 세관 한도는 <b>용법상 3개월분</b>이라, 일본은 <b>12본</b>, 중국은 <b>3펜</b>이 상한입니다. 두 나라 모두 "4주 = 1단위"라 개월 수로 맞춰 비교하면 됩니다(아래 계산기가 그렇게 계산합니다).
     일본에서 바늘을 따로 사면 쓸 데가 없고, 중국에서 바늘을 안 챙기면 첫 주사부터 막힙니다.
   </p>
+  <p class="cmp-notes">
+    <b>중국 가격 주의</b> — 2.5mg 324.1 · 5mg 551 · 7.5mg 751.6 · 10mg 936.7위안은 <b>국가의보 협상가(병원 挂网价)</b> 기준입니다. 사립·국제부는 여기에 웃돈이 붙어 <b>SEIMC 1,016위안/펜 · 파크웨이 구베이 1,097.55위안/펜</b>처럼 공립의 두 배 수준인 곳도 있으니, <b>“1펜 얼마”를 예약 전에 확정</b>하세요.
+  </p>
 </section>
 
 <!-- ══════════ 한국 기준 (국가 스위처: 🇰🇷) ══════════ -->
@@ -2100,7 +2099,7 @@
       <div class="warn-card">
         <div class="k">2 · 재진·예약</div>
         <div class="v">신규 문이 좁아짐</div>
-        <div class="s">오사카 <b>고토의원</b>은 12/6 공식 인스타그램 공지(후기·캡처 기반)로 <b>재진만 처방</b>으로 바뀌었고, 12/9 웹 예약의 마운자로 초진 칸은 <b>3월 초까지 마감</b>으로 나옵니다. 도쿄 <b>클리닉 UP 오모리</b>는 <b>12/7~13 예약이 1분 만에 만석</b>, <b>다음 개방은 12/13(12/14~20분)</b>입니다(12/6 공식 X). <b>메디컬미용클리닉 후쿠오카</b>는 해외 여행자 처방을 중지했고 <b>요나고 야마모토 클리닉</b>은 12/7 일본 밖 거주자 처방을 멈췄습니다.</div>
+        <div class="s">오사카 <b>고토의원</b>은 12/6 공식 인스타그램 공지(후기·캡처 기반)로 <b>재진만 처방</b>으로 바뀌었고, 12/9 웹 예약의 마운자로 초진 칸은 <b>3월 초까지 마감</b>으로 나옵니다. 도쿄 <b>클리닉 UP 오모리</b>는 <b>12/7~13 예약이 1분 만에 만석</b>, <b>다음 개방은 12/13(12/14~20분)</b>입니다(12/6 공식 X). <b>메디컬미용클리닉 후쿠오카</b>는 해외 여행자 처방을 중지했고 <b>요나고 야마모토 클리닉</b>은 12/7 일본 밖 거주자 처방을 멈췄습니다. 12/8 우에노 후생노동상은 “외국인 여행자에게 처방하는 의료기관이 나가사키현뿐 아니라 <b>전국에 있다</b>”고 밝히고 처방 실태를 더 파악한 뒤 대응을 검토하겠다고 했습니다(<b>국내 당뇨병 환자 공급에는 영향 없음</b>).</div>
       </div>
       <div class="warn-card">
         <div class="k">3 · 반입·기내</div>
