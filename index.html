@@ -976,6 +976,10 @@
     .flash-bigger .flash-addr{font-size:34px;}
     .page-foot{padding:18px 14px 34px;}
   }
+  .hint-warn{color:#8f2c19;background:#fdeeea;border:1px solid #f5d3ca;border-radius:9px;padding:7px 9px;margin-top:7px !important;line-height:1.5;}
+  #doseSeg{flex-wrap:wrap;}
+  #doseSeg button{flex:1 0 auto;min-width:52px;}
+
   /* ---------- 12/9 대형 업데이트: 검색·정렬·업데이트 바 ---------- */
   .updatebar{
     margin:0;padding:14px 22px 15px;
@@ -3346,6 +3350,8 @@
             <button type="button" data-dose="5" aria-pressed="false">5mg</button>
             <button type="button" data-dose="7.5" aria-pressed="false">7.5mg</button>
             <button type="button" data-dose="10" aria-pressed="false">10mg</button>
+            <button type="button" data-dose="12.5" aria-pressed="false">12.5mg</button>
+            <button type="button" data-dose="15" aria-pressed="false">15mg</button>
           </div>
         </div>
 
@@ -3357,6 +3363,7 @@
             <button type="button" data-months="3" aria-pressed="true">3개월</button>
           </div>
           <p class="hint" id="penHint">일본 12본 · 중국 3펜 · 한도 넘기면 전량 보류</p>
+          <p class="hint hint-warn" id="cLimitNote" hidden></p>
         </div>
 
         <div class="field">
@@ -3829,7 +3836,7 @@
       status: "confirmed", statusLabel: "공식 가격표 확인 (12/7 고용량 인하)",
       chips: ["10mg 34,800엔", "1인 1개월 제한", "온라인 냉장배송 2,000엔"],
       tags: ["lowprice"],
-      updated: "12/9",
+      updated: "12/9", limit1: true, /* 1인 1개월분(4본) 제한 — 2개월 이상 최저가 계산에서 제외 */
       prices: { "2.5": 2675, "5": 5350, "7.5": 7950, "10": 8700, "12.5": 10650, "15": 12900 }, exam: null,
       facts: [
         ["2.5mg 4본(1개월)", "<span class='price'>10,700엔</span> ≈ 8.8만 원 · 1본 2,675엔 (12/3 인상)"],
@@ -4116,7 +4123,7 @@
       name: "시부야역앞 오오시마 피부과", cn: "渋谷駅前おおしま皮膚科",
       status: "confirmed", statusLabel: "공식 가격표 확인 (12/3)",
       chips: ["4본 14,080엔", "1인 1개월분", "젭바운드 전환"],
-      tags: ["daytrip", "lowprice"],
+      tags: ["daytrip", "lowprice"], limit1: true,
       prices: { "2.5": 3520, "5": 7095, "7.5": 8195, "10": 10120, "12.5": 12045, "15": 13970 }, exam: 1100,
       facts: [
         ["2.5mg 4본(1개월)", "<span class='price'>14,080엔</span> ≈ 11.8만 원 · 1본 3,520엔 (11/30 인상 전 9,460엔)"],
@@ -6576,12 +6583,15 @@
     ]
   };
 
-  var DOSE_ORDER = ["2.5", "5", "7.5", "10"];
+  var DOSE_ORDER = ["2.5", "5", "7.5", "10", "12.5", "15"];
+  /* cn:null = 중국 미취급(12.5·15mg), kr:null = 국내 비급여가 미확인 → 입력값을 그대로 씀 */
   var DOSES = {
     "2.5": { cn: 324.12, kr: 320000 },
     "5":   { cn: 551.00, kr: 410000 },
     "7.5": { cn: 751.55, kr: 550000 },
-    "10":  { cn: 936.70, kr: 560000 }
+    "10":  { cn: 936.70, kr: 560000 },
+    "12.5": { cn: null,  kr: null },
+    "15":   { cn: null,  kr: null }
   };
 
   /* 중국 도시별 진찰료 가정(위안) — 칭다오 100·상하이 런지 508은 확인값, 그 외 일반외래 25 수준 */
@@ -6618,6 +6628,7 @@
     HOSPITALS.forEach(function (h) {
       if ((h.country || "cn") !== "jp" || h.city !== code) return;
       if (h.suspended) return; /* 11/30~12/6 신규 접수·취급 중단 클리닉은 최저가 계산에서 제외 */
+      if (months > 1 && h.limit1) return; /* 1인 1개월 제한 클리닉은 2개월 이상 한 번에 받을 수 없음 */
       if (h.exam === null || !h.prices || h.prices[dose] === undefined) return;
       var drug = h.prices[dose] * 4 * months;
       var total = drug + h.exam;
@@ -6631,6 +6642,7 @@
     var rows = [];
     (ROUTES_CN[calc.airport] || []).forEach(function (r) {
       if (r.price === null) return;
+      if (DOSES[d].cn === null) return; /* 중국은 12.5·15mg 미취급 */
       var exam = (EXAM_CN[r.city] || 25) * calc.cny;
       var drug = DOSES[d].cn * m * calc.cny;
       rows.push({ flag: "🇨🇳", country: "cn", label: r.city, note: r.note,
@@ -6652,11 +6664,11 @@
     return { rows: rows, krTotal: krTotal };
   }
 
-  function optCard(k, row, krTotal, bestTotal) {
+  function optCard(k, row, krTotal, bestTotal, emptyMsg) {
     var compact = window.innerWidth < 760;
     if (!row) {
       return '<div class="cmp3-card"><div class="ck">' + k + '</div><div class="cv">—</div>' +
-        '<div class="cs">이 공항에서는 직항편이 없습니다</div></div>';
+        '<div class="cs">' + (emptyMsg || "이 공항에서는 직항편이 없습니다") + '</div></div>';
     }
     var diff = krTotal - row.total;
     var cls = row.total === bestTotal ? " best" : "";
@@ -6713,7 +6725,7 @@
   function updateCalc() {
     calc.jpy = num(cJpy, 834) || 834;
     calc.cny = num(cCny, 200) || 200;
-    calc.kr = num(cKr, DOSES[calc.dose].kr) || DOSES[calc.dose].kr;
+    calc.kr = num(cKr, DOSES[calc.dose].kr) || DOSES[calc.dose].kr || 320000;
 
     var res = buildOptions();
     var rows = res.rows, krTotal = res.krTotal;
@@ -6731,8 +6743,9 @@
     document.getElementById("cMini").textContent =
       "🇨🇳 " + (bestCn ? man(bestCn.total) : "—") + " · 🇯🇵 " + (bestJp ? man(bestJp.total) : "—") + " · 🇰🇷 " + man(krTotal) + " (만 원)";
 
+    var cnMissing = DOSES[calc.dose].cn === null;
     cCards.innerHTML =
-      optCard("🇨🇳 중국 최저", bestCn, krTotal, best.total) +
+      optCard("🇨🇳 중국 최저", bestCn, krTotal, best.total, "중국은 " + calc.dose + "mg 취급이 없습니다") +
       optCard("🇯🇵 일본 최저", bestJp, krTotal, best.total) +
       optCard("🇰🇷 한국 국내", krRow, krTotal, best.total);
 
@@ -6751,13 +6764,20 @@
           (r.country === "kr" ? "—" : (diff > 0 ? "−" : "+") + man(Math.abs(diff))) + "</td></tr>";
       }).join("") + "</tbody>";
 
-    penHintEl.textContent = "일본 " + (calc.months * 4) + "본 · 중국 " + calc.months + "펜 · 한도 넘기면 전량 보류";
+    penHintEl.textContent = "일본 " + (calc.months * 4) + "본 · 중국 " + (cnMissing ? "미취급" : calc.months + "펜") + " · 한도 넘기면 전량 보류";
+    var limNote = document.getElementById("cLimitNote");
+    if (limNote) {
+      limNote.innerHTML = cnMissing
+        ? "🇨🇳 <b>중국은 12.5·15mg이 없습니다</b> — 고용량이 필요하면 일본뿐입니다. 국내 12.5·15mg 비급여가는 확인되지 않아 <b>10mg 기준(월 56만 원)</b>으로 잡았으니, 실제 견적이 있으면 <b>국내 약값을 직접 바꿔</b> 비교하세요."
+        : (calc.months > 1 ? "🏥 <b>1인 1개월 제한</b> 클리닉(도쿄 실크·오오시마 등)은 " + calc.months + "개월 계산에서 <b>제외</b>했습니다." : "");
+      limNote.hidden = !limNote.innerHTML;
+    }
     doseNoteEl.textContent = calc.dose + "mg · " + calc.months + "개월";
     updateInsight();
   }
 
   function buildKrQuick() {
-    krQuickEl.innerHTML = DOSE_ORDER.map(function (k) {
+    krQuickEl.innerHTML = DOSE_ORDER.filter(function (k) { return DOSES[k].kr; }).map(function (k) {
       return '<button type="button" data-kr="' + k + '">' + k + "mg " + man(DOSES[k].kr) + "</button>";
     }).join("");
   }
@@ -6790,6 +6810,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-dose]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-dose") === key ? "true" : "false");
     });
+    /* 국내 기준가를 아는 용량이면 함께 바꿔 준다(모르는 12.5·15mg는 입력값 유지) */
+    if (DOSES[key] && DOSES[key].kr) cKr.value = DOSES[key].kr.toLocaleString("ko-KR");
+    else if (DOSES[key]) cKr.value = DOSES["10"].kr.toLocaleString("ko-KR"); /* 고용량 국내가 미확인 → 10mg 기준으로 시작 */
     updateCalc();
   }
 
