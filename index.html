@@ -6296,14 +6296,16 @@
     var h = byId(id);
     if (!h || !h.taxi) return;
     var isJp = h.country === "jp";
+    var nameLabel = isJp ? "병원 이름 · 病院名" : (h.kind === "sim" ? "영업점 이름 · 营业厅名称" : "병원·약국 이름 · 医院名称");
+    var doneLabel = h.kind === "sim" ? "도착하면 간판(中国移动)을 다시 확인하세요." : "도착하면 병원 이름을 다시 확인하세요.";
     var body =
-      '<div class="flash-block"><div class="flash-label">' + (isJp ? "병원 이름 · 病院名" : "병원·약국 이름 · 医院名称") + '</div>' +
+      '<div class="flash-block"><div class="flash-label">' + nameLabel + '</div>' +
         '<div class="flash-cn">' + h.cn + "</div></div>" +
       '<div class="flash-block"><div class="flash-label">' + (isJp ? "주소 · 住所" : "주소 · 地址") + '</div>' +
         '<div class="flash-addr">' + h.taxi.addr + "</div></div>" +
       (h.taxi.station ? '<div class="flash-block"><div class="flash-label">' + (isJp ? "가까운 역 · 最寄り駅" : "가까운 역 · 最近的地铁站") + '</div>' +
         '<div class="flash-station">' + h.taxi.station + "</div></div>" : "") +
-      '<div class="flash-ko">' + h.name + " · 이 화면을 기사님께 그대로 보여주세요. 도착하면 병원 이름을 다시 확인하세요.</div>";
+      '<div class="flash-ko">' + h.name + " · 이 화면을 기사님께 그대로 보여주세요. " + doneLabel + "</div>";
     var acts =
       '<button class="flash-btn solid" type="button" id="flashSizeBtn">🔍 글씨 크게</button>' +
       '<button class="flash-btn" type="button" data-flash-copy="addr">📋 주소 복사</button>' +
