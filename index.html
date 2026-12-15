@@ -5904,7 +5904,8 @@
 
   function renderMap() {
     if (!map) return;
-    if (state.city === "all") { renderClusters(); return; }
+    /* 결과가 3곳 이하로 좁혀지면 점 묶음 대신 낱개 핀으로 바로 보여 준다(유심·통신처럼 한 도시에 몰린 필터용) */
+    if (state.city === "all" && visibleHospitals().length > 3) { renderClusters(); return; }
     markerLayer.clearLayers();
     markersById = {};
     clusterMarkers = {};
