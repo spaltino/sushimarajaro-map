@@ -38,7 +38,7 @@ d.text((68, 320), "가격 · 공항 동선 · 세관 한도 · 실전 회화까�
 # cards
 cards = [
     ("JP", (14, 122, 85), "일본 31곳", "도쿄 · 오사카 · 교토 · 후쿠오카 · 나고야", "삿포로 · 오키나와 · 4본 7,980엔부터", 42),
-    ("CN", ACCENT, "중국 53곳", "상하이 · 항저우 · 닝보 등 10개 도시", "병원 34 · 약국 19", 42),
+    ("CN", ACCENT, "중국 53곳 + 유심 3", "상하이 · 항저우 · 닝보 등 10개 도시", "병원 34 · 약국 19 · 차이나모바일 3", 33),
     ("KR", (87, 93, 103), "세관 12개·3개월", "1펜만 넘어도 전량 통관 보류", "2026-11-12 시행 기준", 33),
 ]
 x = 68
@@ -55,7 +55,7 @@ for tag, color, big, s1, s2, bsz in cards:
 
 # footer
 d.text((68, 574), "spaltino.github.io/sushimarajaro-map", font=f(R, 21), fill=MUTED)
-lab = "기준 2026-12-09"
+lab = "갱신 2026-12-15"
 d.text((W - 68 - d.textlength(lab, font=f(R, 21)), 574), lab, font=f(R, 21), fill=MUTED)
 
 img.save("/workspace/work/c_sushimarajaro-map/og-image.png", optimize=True)
